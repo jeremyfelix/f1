@@ -295,13 +295,13 @@
 <div class="wrap">
 
   <div class="title-block">
-    <p class="eyebrow">Scuderia Ferrari · 1950–2025</p>
+    <p class="eyebrow">Scuderia Ferrari · 1950–2026</p>
     <h1>Championship<br>History<span>.</span></h1>
     <p class="subtitle">Best-placed Ferrari driver (Drivers' Championship) vs. team finish (Constructors' Championship), by year. Position 1 (top) is best; position 12 (bottom) is worst. Gold dots mark title wins; shaded bands are the runs of seasons when Ferrari won neither championship.</p>
     <div class="hero-stats">
       <div class="stat"><div class="n"><em>16</em></div><div class="l">Constructors' titles</div></div>
       <div class="stat"><div class="n">15</div><div class="l">Drivers' titles</div></div>
-      <div class="stat"><div class="n">76</div><div class="l">Seasons charted</div></div>
+      <div class="stat"><div class="n">77</div><div class="l">Seasons charted</div></div>
       <div class="stat"><div class="n">2008</div><div class="l">Last constructors' title</div></div>
     </div>
   </div>
@@ -428,6 +428,7 @@ const data = [
   [2023, 3, [["Charles Leclerc", 5], ["Carlos Sainz", 7]]],
   [2024, 2, [["Charles Leclerc", 3], ["Carlos Sainz", 5]]],
   [2025, 4, [["Charles Leclerc", 5], ["Lewis Hamilton", 6]]],
+  [2026, 2, [["Lewis Hamilton", 4], ["Charles Leclerc", 6]]],
 ];
 
 // Derive WDC (best driver position) per year for the line/series math.
@@ -514,9 +515,9 @@ function droughts(titleYears, seriesStart, seriesEnd) {
 // a title in a year the team didn't, the way Hamilton's 2008 splits McLaren's.
 const anyTitles = [...new Set([...wccTitles, ...wdcTitles])].sort((a,b) => a - b);
 
-const anyDroughts = droughts(anyTitles, 1950, 2025);
-const wccDroughts = droughts(wccTitles, 1958, 2025);
-const wdcDroughts = droughts(wdcTitles, 1950, 2025);
+const anyDroughts = droughts(anyTitles, 1950, 2026);
+const wccDroughts = droughts(wccTitles, 1958, 2026);
+const wdcDroughts = droughts(wdcTitles, 1950, 2026);
 
 const tooltip = document.getElementById('tooltip');
 const chartContainer = document.querySelector('.chart-container');
@@ -554,7 +555,7 @@ for (let p = 1; p <= maxPos; p += 1) {
   }
 }
 // x-axis year ticks (every 10 years when narrow — every 5 collides)
-for (let yr = 1950; yr <= 2025; yr += yearStep) {
+for (let yr = 1950; yr <= 2026; yr += yearStep) {
   const lx = x(yr);
   const isDecade = yr % 10 === 0;
   gridGroup.appendChild(el('line', {
@@ -869,7 +870,7 @@ const allDroughts = [
 allDroughts.forEach(d => {
   const row = document.createElement('div');
   row.className = 'drought-row' + (d.cls ? ' ' + d.cls : '');
-  const endLabel = d.end >= 2025 ? '2025 (ongoing)' : d.end;
+  const endLabel = d.end >= 2026 ? '2026 (ongoing)' : d.end;
   row.innerHTML = `<span class="years">${d.text} \u2014 ${d.start}\u2013${endLabel}</span><span class="span">${d.gap} years</span>`;
   droughtListEl.appendChild(row);
 });
