@@ -16,7 +16,7 @@ the last race it reflects, and only entries dated after it are applied.
 | --- | --- |
 | Race starts and win tallies in the data arrays | The standfirst for a milestone win (`"prose": "manual"`) |
 | The nationality tables on the six pages that fly flags | A new driver's nationality, in `data/drivers.json` |
-| Board order (the pages sort themselves) | The championship-history pages, once a season |
+| Board order (the pages sort themselves) | The championship-history pages, once a season ([checklist](#end-of-season-checklist)) |
 | Hero stat figures (derived in-page from the arrays) | New roster rows for a debuting driver |
 | `WIN_YEARS`, `LAST_WIN_YEAR`, `LAST_SEASON` | `f1-lineage.html` |
 | Win counts and closing clause on `index.html` | |
@@ -92,6 +92,41 @@ source rather than arithmetic:
   1950s coverage has other gaps.
 - **Drivers with no nationality on file.** The page lists them without a flag
   rather than guessing one.
+
+## End-of-season checklist
+
+`apply-race.py` and `check.py` stop at the race pages. Once the final race is
+recorded and the standings are final (wait for post-race penalties, which can
+reorder them), make these edits by hand. Replace `YYYY` with the season just
+finished. When you're done, `grep -n <previous year>` on each page should
+find only real historical dates.
+
+**Each championship-history page** (`ferrari championship history.html`,
+`mclaren-championship-history.html`):
+
+- [ ] Append a row to `data`: `[YYYY, WCC position, [[driver, WDC position], …]]`,
+      best-placed driver first, `"WC"` for a champion.
+- [ ] Set the eyebrow range (`… · 1950–YYYY`) to end in YYYY.
+- [ ] Make the end year of all three `droughts(…, YYYY)` calls YYYY.
+- [ ] Make the bound of the x-axis tick loop (`yr <= YYYY`) YYYY.
+- [ ] Update the ongoing-drought label (`d.end >= YYYY ? 'YYYY (ongoing)'`).
+- [ ] Add one to the "Seasons charted" hero stat.
+- [ ] McLaren only: set the sources line ("… standings, 1966–YYYY") to end in YYYY.
+- [ ] If a title was won: add the year to `wccTitles` / `wdcTitles` and update
+      the title-count and "Last constructors' title" hero stats. Then reread the
+      champions and droughts prose, which makes claims that a new title can
+      break.
+- [ ] Reread the rest of the prose for anything the new season makes false.
+
+**`index.html`:**
+
+- [ ] Set both Championship History tiles' year ranges (`… · WDC vs WCC`) to end in YYYY.
+- [ ] Add one to the season count spelled out in the McLaren tile's blurb
+      ("Sixty-one seasons of where Woking …").
+
+Then run `python3 tools/check.py`. It checks the champions' flags on these
+pages but none of the items above, so open both pages and confirm that the new
+point is drawn and the drought list is right.
 
 ## Ferrari's 251st credit
 
